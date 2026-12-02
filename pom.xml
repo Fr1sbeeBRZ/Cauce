@@ -11,21 +11,26 @@
 	<groupId>fr1sbee.dev</groupId>
 	<artifactId>cauce</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
+	<name>Cauce</name>
+	<description>Gestor de expedientes</description>
+	<url>https://github.com/Fr1sbeeBRZ/cauce</url>
+
 	<licenses>
-		<license/>
+		<license>
+			<name>MIT License</name>
+			<url>https://opensource.org/licenses/MIT</url>
+			<distribution>repo</distribution>
+		</license>
 	</licenses>
+
 	<developers>
-		<developer/>
+		<developer>
+			<id>fr1sbee</id>
+			<name>Fr1sbee</name>
+			<url>https://github.com/Fr1sbeeBRZ</url>
+		</developer>
 	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	
 	<properties>
 		<java.version>25</java.version>
 		<!-- Versión GA (no milestone) alineada con Spring Boot 4.2 -->
