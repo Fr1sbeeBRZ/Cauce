@@ -28,8 +28,11 @@
 	</scm>
 	<properties>
 		<java.version>25</java.version>
-		<spring-modulith.version>2.2.0-M1</spring-modulith.version>
+		<!-- Versión GA (no milestone) alineada con Spring Boot 4.2 -->
+		<spring-modulith.version>2.2.0</spring-modulith.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
+		<!-- springdoc no lo gestiona el BOM de Spring Boot.
+		     Compatibilidad: Boot 4.2.x -> springdoc 3.2.x (FAQ de springdoc.org) -->
 		<springdoc.version>3.2.1</springdoc.version>
 	</properties>
 	<dependencies>
@@ -63,15 +66,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.modulith</groupId>
-			<artifactId>spring-modulith-observability-api</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.modulith</groupId>
 			<artifactId>spring-modulith-starter-core</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.modulith</groupId>
-			<artifactId>spring-modulith-starter-jpa</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.mapstruct</groupId>
@@ -94,21 +89,6 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.modulith</groupId>
-			<artifactId>spring-modulith-actuator</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.modulith</groupId>
-			<artifactId>spring-modulith-observability-core</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.modulith</groupId>
-			<artifactId>spring-modulith-runtime</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
@@ -183,33 +163,18 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>default-compile</id>
-						<phase>compile</phase>
-						<goals>
-							<goal>compile</goal>
-						</goals>
-						<configuration>
-							<annotationProcessorPaths>
-								<path>
-									<groupId>org.springframework.boot</groupId>
-									<artifactId>spring-boot-configuration-processor</artifactId>
-								</path>
-							</annotationProcessorPaths>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<!-- Ojo: al declarar annotationProcessorPaths, Maven deja de
-                         descubrir solo otros procesadores del classpath.
-                         Cualquier procesador futuro (p. ej. configuration-processor,
-                         hibernate-jpamodelgen) hay que añadirlo también aquí. -->
+					<!-- Ojo: al declarar annotationProcessorPaths, Maven deja de descubrir
+					     solo los procesadores del classpath. Cualquier procesador nuevo
+					     (p. ej. hibernate-jpamodelgen) hay que añadirlo también aquí.
+					     Se declara una sola vez el plugin: si se declara dos veces, la
+					     configuración de una declaración pisa a la otra y MapStruct
+					     dejaba de ejecutarse. -->
 					<annotationProcessorPaths>
+						<path>
+							<groupId>org.springframework.boot</groupId>
+							<artifactId>spring-boot-configuration-processor</artifactId>
+						</path>
 						<path>
 							<groupId>org.mapstruct</groupId>
 							<artifactId>mapstruct-processor</artifactId>
