@@ -30,7 +30,7 @@
 			<url>https://github.com/Fr1sbeeBRZ</url>
 		</developer>
 	</developers>
-	
+
 	<properties>
 		<java.version>25</java.version>
 		<!-- Versión GA (no milestone) alineada con Spring Boot 4.2 -->
